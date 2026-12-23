@@ -1,0 +1,15 @@
+@use './fonts';
+@use './theme';
+
+:root {
+  font-family: 'Roboto', system-ui, 'Segoe UI', sans-serif;
+  color-scheme: light;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}

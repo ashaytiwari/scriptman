@@ -1,0 +1,21 @@
+// Color theme
+$color-bg: #f5f2eb; // Main background
+$color-text: #252525; // Primary text
+$color-primary: #ff6b35; // Primary buttons
+$color-button-text: #252525; // Button text
+$color-bg-secondary: #e8e3d9; // Secondary background
+$color-border: #d6cfc3; // Borders / dividers
+$color-hover: #e95625; // Hover accent
+$color-card: #fff9f3; // Cards
+
+// Expose as CSS custom properties for runtime use
+:root {
+  --color-bg: #{$color-bg};
+  --color-text: #{$color-text};
+  --color-primary: #{$color-primary};
+  --color-button-text: #{$color-button-text};
+  --color-bg-secondary: #{$color-bg-secondary};
+  --color-border: #{$color-border};
+  --color-hover: #{$color-hover};
+  --color-card: #{$color-card};
+}
