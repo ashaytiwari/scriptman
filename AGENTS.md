@@ -17,6 +17,10 @@ Read both before building a feature. Refer to requirement IDs from the PRD (for 
 - Vite
 - SCSS (Sass), with CSS Modules (`*.module.scss`) for component styles
 - oxlint for linting
+- **Zustand** for app state. User settings use Zustand's `persist` middleware, which saves them to `localStorage` (`src/features/settings/useSettingsStore.ts`).
+- **Dexie** for storing scripts in IndexedDB (`src/features/scripts/scriptsDb.ts`). Components read scripts with the `useScripts` and `useScript` hooks, which update automatically when the data changes. Writes go through `src/features/scripts/scriptsRepository.ts`.
+
+Don't store scripts in Zustand or `localStorage`, and don't store settings in IndexedDB. When the Dexie schema changes, add a new `version()` instead of editing an existing one. When the shape of saved settings changes, increase the store's `version` and add a `migrate` function.
 
 ## Commands
 
@@ -38,6 +42,8 @@ src/
   app/                  root App component
   features/
     <feature-name>/     e.g. scripts, settings, prompter, voice
+    scripts/            script storage (Dexie database, repository, hooks)
+    settings/           settings store, types and defaults
   styles/               global styles and design tokens
     _fonts.scss
     _theme.scss
